@@ -7,9 +7,12 @@ site, change it in plain words and read the requests visitors send.
 | Framework | Package | Folder |
 | --- | --- | --- |
 | LangChain / LangGraph | `pip install langchain-sitelas` | [`langchain-sitelas/`](langchain-sitelas) |
+| LlamaIndex | `pip install llama-index-tools-sitelas` | [`llama-index-tools-sitelas/`](llama-index-tools-sitelas) |
 | Dify | Sitelas plugin in the Dify Marketplace | [`dify-plugin/`](dify-plugin) |
 | CrewAI | `crewai_tools` (Sitelas tools) | [`crewai/`](crewai) |
+| Gemini CLI | `gemini extensions install https://github.com/sitelas-hq/sitelas-gemini-extension` | [sitelas-gemini-extension](https://github.com/sitelas-hq/sitelas-gemini-extension) |
 | Any MCP client | `https://sitelas.com/api/mcp` | — |
+| Any A2A agent | Agent Card at `https://sitelas.com/.well-known/agent-card.json` | — |
 
 ## The tools
 

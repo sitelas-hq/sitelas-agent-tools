@@ -1,0 +1,31 @@
+[project]
+name = "llama-index-tools-sitelas"
+version = "0.1.0"
+description = "Sitelas tools for LlamaIndex agents: build, change and run real websites."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Sitelas", email = "contact@sitelas.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "llama-index-core>=0.12,<0.16",
+    "requests>=2.31,<3",
+]
+keywords = ["llama-index", "llamaindex", "sitelas", "website", "agents", "tools"]
+
+[project.urls]
+Homepage = "https://sitelas.com"
+Documentation = "https://github.com/sitelas-hq/sitelas-agent-tools/tree/main/llama-index-tools-sitelas"
+Source = "https://github.com/sitelas-hq/sitelas-agent-tools"
+
+[dependency-groups]
+dev = ["pytest>=8", "responses>=0.25"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["llama_index/tools/sitelas"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["uv.lock", ".venv"]
