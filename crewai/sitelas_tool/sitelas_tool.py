@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import os
 import time
-import uuid
 from typing import Any
+import uuid
 
 from crewai.tools import BaseTool, EnvVar
 from crewai.tools.tool_failure import ToolFailure
@@ -119,8 +119,12 @@ class SitelasListTemplatesTool(_SitelasBaseTool):
 
 
 class SitelasCreateSiteInput(BaseModel):
-    template: str = Field(..., description="Template slug from 'Sitelas: list templates'.")
-    name: str = Field(..., description="The business or site name, up to 60 characters.")
+    template: str = Field(
+        ..., description="Template slug from 'Sitelas: list templates'."
+    )
+    name: str = Field(
+        ..., description="The business or site name, up to 60 characters."
+    )
     subdomain: str | None = Field(
         default=None,
         description="Optional address: 3-32 of a-z, 0-9 and '-' (name.sitelas.com).",
@@ -172,7 +176,8 @@ class SitelasAskAssistantTool(_SitelasBaseTool):
     )
     args_schema: type[BaseModel] = SitelasAskAssistantInput
     wait_seconds: int = Field(
-        default=600, description="How long to wait for the result before returning 'working'."
+        default=600,
+        description="How long to wait for the result before returning 'working'.",
     )
 
     def _run(
@@ -220,7 +225,9 @@ class SitelasAskAssistantTool(_SitelasBaseTool):
 
 
 class SitelasGetRequestInput(BaseModel):
-    request_id: str = Field(..., description="The id 'Sitelas: ask assistant' returned.")
+    request_id: str = Field(
+        ..., description="The id 'Sitelas: ask assistant' returned."
+    )
 
 
 class SitelasGetRequestTool(_SitelasBaseTool):
