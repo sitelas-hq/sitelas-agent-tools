@@ -1,0 +1,32 @@
+identity:
+  author: sitelas
+  name: sitelas
+  label:
+    en_US: Sitelas
+  description:
+    en_US: "Build, change and run real websites: create a site from a template, ask the Sitelas assistant to edit it in plain words, read form submissions."
+  icon: icon.svg
+  tags:
+    - business
+    - design
+credentials_for_provider:
+  sitelas_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Sitelas API key
+    placeholder:
+      en_US: stl_pat_...
+    help:
+      en_US: On sitelas.com, Dashboard, Account, API keys. Choose read & write to create and change sites.
+    url: https://sitelas.com/dashboard/settings
+tools:
+  - tools/list_sites.yaml
+  - tools/list_templates.yaml
+  - tools/create_site.yaml
+  - tools/ask_assistant.yaml
+  - tools/get_request.yaml
+  - tools/list_submissions.yaml
+extra:
+  python:
+    source: provider/sitelas.py

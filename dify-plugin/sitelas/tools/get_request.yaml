@@ -1,0 +1,22 @@
+identity:
+  name: get_request
+  author: sitelas
+  label:
+    en_US: Check a request
+description:
+  human:
+    en_US: "The status of an assistant request, and its reply once done."
+  llm: "Check an assistant request that came back with status 'working': returns its status now, and the reply and preview URL once it is done."
+parameters:
+  - name: request_id
+    type: string
+    required: true
+    label:
+      en_US: Request id
+    human_description:
+      en_US: "The id ask_assistant returned."
+    llm_description: "The id ask_assistant returned."
+    form: llm
+extra:
+  python:
+    source: tools/get_request.py

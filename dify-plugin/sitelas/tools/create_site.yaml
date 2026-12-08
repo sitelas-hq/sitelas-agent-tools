@@ -1,0 +1,40 @@
+identity:
+  name: create_site
+  author: sitelas
+  label:
+    en_US: Create site
+description:
+  human:
+    en_US: "Create a draft website from a template. Not published."
+  llm: "Create a new website on Sitelas from a template, as a draft (not published). Returns the site id and its preview URL. To fill it with the business's own words, photos and pages, follow up with ask_assistant."
+parameters:
+  - name: template
+    type: string
+    required: true
+    label:
+      en_US: Template
+    human_description:
+      en_US: "Template slug from list_templates."
+    llm_description: "Template slug from list_templates."
+    form: llm
+  - name: name
+    type: string
+    required: true
+    label:
+      en_US: Site name
+    human_description:
+      en_US: "The business or site name, up to 60 characters."
+    llm_description: "The business or site name, up to 60 characters."
+    form: llm
+  - name: subdomain
+    type: string
+    required: false
+    label:
+      en_US: Subdomain
+    human_description:
+      en_US: "Optional address: 3-32 of a-z, 0-9 and '-' (name.sitelas.com)."
+    llm_description: "Optional address: 3-32 of a-z, 0-9 and '-' (name.sitelas.com)."
+    form: llm
+extra:
+  python:
+    source: tools/create_site.py

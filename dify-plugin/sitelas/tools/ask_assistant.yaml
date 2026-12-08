@@ -1,0 +1,40 @@
+identity:
+  name: ask_assistant
+  author: sitelas
+  label:
+    en_US: Ask the assistant
+description:
+  human:
+    en_US: "Ask the Sitelas assistant to change a site in plain words. The owner approves before anything goes live."
+  llm: "Ask the Sitelas website assistant to change a site: copy, pages, sections, images, theme, SEO, collections. It does the work and replies with what it did and a preview URL. It never publishes: the change waits for the owner's approval (awaiting_approval, approve_url). Uses the owner's Sitelas AI credits. If it is still running after about 100 seconds it returns status 'working' and an id: check it later with get_request."
+parameters:
+  - name: site_id
+    type: string
+    required: true
+    label:
+      en_US: Site id
+    human_description:
+      en_US: "The site id from list_sites."
+    llm_description: "The site id from list_sites."
+    form: llm
+  - name: instruction
+    type: string
+    required: true
+    label:
+      en_US: Instruction
+    human_description:
+      en_US: "What to do, in plain words, up to 4000 characters."
+    llm_description: "What to do, in plain words, up to 4000 characters."
+    form: llm
+  - name: image_urls
+    type: string
+    required: false
+    label:
+      en_US: Image URLs
+    human_description:
+      en_US: "Up to 5 public https image URLs it may use, separated by commas."
+    llm_description: "Up to 5 public https image URLs it may use, separated by commas."
+    form: llm
+extra:
+  python:
+    source: tools/ask_assistant.py

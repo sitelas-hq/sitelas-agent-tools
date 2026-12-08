@@ -1,0 +1,13 @@
+identity:
+  name: list_sites
+  author: sitelas
+  label:
+    en_US: List sites
+description:
+  human:
+    en_US: "The websites on your Sitelas account."
+  llm: "List the websites on the Sitelas account: id, subdomain, whether it is published, its preview or live URL and plan. Call this first to find the site_id the other Sitelas tools need."
+parameters: []
+extra:
+  python:
+    source: tools/list_sites.py

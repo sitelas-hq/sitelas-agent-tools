@@ -1,0 +1,33 @@
+version: 0.1.0
+type: plugin
+author: sitelas
+name: sitelas
+label:
+  en_US: Sitelas
+description:
+  en_US: "Give your agent a website skill: create a real website from a template, ask the Sitelas assistant to change it in plain words (the owner approves before it goes live), and read the contact, quote and booking requests visitors send."
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/sitelas.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-08T12:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/sitelas-hq/sitelas-agent-tools
+contact: contact@sitelas.com
+tags:
+  - business
+  - design
+verified: false

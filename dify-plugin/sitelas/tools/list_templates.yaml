@@ -1,0 +1,13 @@
+identity:
+  name: list_templates
+  author: sitelas
+  label:
+    en_US: List templates
+description:
+  human:
+    en_US: "Sitelas website templates to start a site from."
+  llm: "List Sitelas website templates (slug, name, category, one-line description). Pick the one that best fits the business before creating a site."
+parameters: []
+extra:
+  python:
+    source: tools/list_templates.py
