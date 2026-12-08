@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Sitelas tools for LangChain agents: build, change and run real websites."
 readme = "README.md"
 license = "MIT"
+authors = [{ name = "Sitelas", email = "contact@sitelas.com" }]
 requires-python = ">=3.10"
 dependencies = [
     "langchain-core>=0.3,<2",
