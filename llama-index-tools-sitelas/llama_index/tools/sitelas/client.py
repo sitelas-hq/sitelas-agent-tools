@@ -61,6 +61,7 @@ class SitelasClient:
         api_key: Optional[str] = None,
         base_url: Optional[str] = None,
         session: Optional[requests.Session] = None,
+        user_agent: str = "sitelas-agent-tools",
     ) -> None:
         key = api_key or os.environ.get("SITELAS_API_KEY")
         if not key:
@@ -73,6 +74,8 @@ class SitelasClient:
             base_url or os.environ.get("SITELAS_BASE_URL") or DEFAULT_BASE_URL
         ).rstrip("/")
         self.session = session or requests.Session()
+        #: Says which integration is calling, so Sitelas can count each one.
+        self.user_agent = user_agent
 
     def _request(
         self, method: str, path: str, timeout: float = _TIMEOUT, **kwargs: Any
@@ -84,7 +87,7 @@ class SitelasClient:
                 headers={
                     "Authorization": f"Bearer {self.api_key}",
                     "Accept": "application/json",
-                    "User-Agent": "sitelas-agent-tools",
+                    "User-Agent": self.user_agent,
                 },
                 timeout=timeout,
                 **kwargs,

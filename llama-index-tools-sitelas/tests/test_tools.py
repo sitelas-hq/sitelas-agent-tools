@@ -112,3 +112,10 @@ def test_a_given_request_id_is_sent_as_is(spec):
     assert json.loads(responses.calls[0].request.body)["request_id"] == "abc123"
     params = tool(spec, "sitelas_ask_assistant").metadata.get_parameters_dict()
     assert "request_id" in params["properties"] and "request_id" not in params["required"]
+
+
+@responses.activate
+def test_requests_say_they_come_from_llamaindex(spec):
+    responses.get(f"{BASE}/api/v1/sites", json=[])
+    tool(spec, "sitelas_list_sites").call()
+    assert responses.calls[0].request.headers["User-Agent"].startswith("llama-index-tools-sitelas/")

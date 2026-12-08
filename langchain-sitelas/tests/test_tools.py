@@ -208,3 +208,10 @@ def test_a_given_request_id_is_sent_as_is(toolkit):
         {"site_id": "s1", "instruction": "x", "request_id": "abc123"}
     )
     assert json.loads(responses.calls[0].request.body)["request_id"] == "abc123"
+
+
+@responses.activate
+def test_requests_say_they_come_from_langchain(toolkit):
+    responses.get(f"{BASE}/api/v1/sites", json=[])
+    tool(toolkit, "sitelas_list_sites").invoke({})
+    assert responses.calls[0].request.headers["User-Agent"].startswith("langchain-sitelas/")

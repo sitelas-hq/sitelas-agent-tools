@@ -37,7 +37,11 @@ class SitelasToolSpec(BaseToolSpec):
         wait_seconds: int = DEFAULT_WAIT_SECONDS,
         client: Optional[SitelasClient] = None,
     ) -> None:
-        self._client = client or SitelasClient(api_key=api_key, base_url=base_url)
+        self._client = client or SitelasClient(
+            api_key=api_key,
+            base_url=base_url,
+            user_agent="llama-index-tools-sitelas/0.1.2",
+        )
         self._wait_seconds = wait_seconds
 
     def __repr__(self) -> str:

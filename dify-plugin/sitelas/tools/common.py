@@ -8,7 +8,10 @@ from tools.sitelas_client import SitelasClient, SitelasError
 
 
 def client_for(credentials: dict[str, Any]) -> SitelasClient:
-    return SitelasClient(api_key=str(credentials.get("sitelas_api_key") or "").strip())
+    return SitelasClient(
+        api_key=str(credentials.get("sitelas_api_key") or "").strip(),
+        user_agent="dify-plugin-sitelas/0.1.2",
+    )
 
 
 def run(tool: Tool, call: Callable[[SitelasClient], Any]) -> dict:

@@ -1,6 +1,6 @@
 [project]
 name = "llama-index-tools-sitelas"
-version = "0.1.1"
+version = "0.1.2"
 description = "Sitelas tools for LlamaIndex agents: build, change and run real websites."
 readme = "README.md"
 license = "MIT"

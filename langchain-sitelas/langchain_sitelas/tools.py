@@ -10,6 +10,8 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
 from langchain_sitelas.client import SitelasClient, SitelasError
 
+USER_AGENT = "langchain-sitelas/0.1.2"
+
 
 def _secret(value: Optional[SecretStr]) -> Optional[str]:
     return value.get_secret_value() if value is not None else None
@@ -30,7 +32,11 @@ class _SitelasTool(BaseTool):
 
     def _client(self) -> SitelasClient:
         if self.client is None:
-            self.client = SitelasClient(api_key=_secret(self.api_key), base_url=self.base_url)
+            self.client = SitelasClient(
+                api_key=_secret(self.api_key),
+                base_url=self.base_url,
+                user_agent=USER_AGENT,
+            )
         return self.client
 
     def _safe(self, fn: Any, *args: Any, **kwargs: Any) -> str:
@@ -196,7 +202,9 @@ class SitelasToolkit(BaseToolkit):
 
     def get_tools(self) -> List[BaseTool]:
         client = self.client or SitelasClient(
-            api_key=_secret(self.api_key), base_url=self.base_url
+            api_key=_secret(self.api_key),
+            base_url=self.base_url,
+            user_agent=USER_AGENT,
         )
         return [
             SitelasListSites(client=client),
