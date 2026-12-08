@@ -170,3 +170,41 @@ def test_api_key_stays_out_of_repr_and_dumps():
     for text in (repr(t), str(t.model_dump()), repr(k), str(k.model_dump()), repr(k.get_tools())):
         assert "stl_pat_SECRET" not in text
     assert k.get_tools()[0]._client().api_key == "stl_pat_SECRET"
+
+
+@responses.activate
+def test_unanswered_start_returns_unknown_with_the_request_id(toolkit):
+    import requests as rq
+
+    url = f"{BASE}/api/v1/sites/s1/assistant"
+    responses.post(url, body=rq.ConnectionError("reset"))
+    responses.post(url, status=503, json={"error": {"code": "unavailable", "message": "x"}})
+    out = json.loads(
+        tool(toolkit, "sitelas_ask_assistant").invoke({"site_id": "s1", "instruction": "x"})
+    )
+    ids = {json.loads(c.request.body)["request_id"] for c in responses.calls}
+    assert len(responses.calls) == 2 and len(ids) == 1
+    assert out["status"] == "unknown" and out["request_id"] == ids.pop()
+    assert out["site_id"] == "s1" and out["request_id"] in out["note"]
+
+
+@responses.activate
+def test_refused_retry_is_an_error_not_unknown(toolkit):
+    import requests as rq
+
+    url = f"{BASE}/api/v1/sites/s1/assistant"
+    responses.post(url, body=rq.ConnectionError("reset"))
+    responses.post(url, status=402, json={"error": {"code": "no_credits", "message": "Out."}})
+    out = json.loads(
+        tool(toolkit, "sitelas_ask_assistant").invoke({"site_id": "s1", "instruction": "x"})
+    )
+    assert out["error"]["code"] == "no_credits"
+
+
+@responses.activate
+def test_a_given_request_id_is_sent_as_is(toolkit):
+    responses.post(f"{BASE}/api/v1/sites/s1/assistant", json={"id": "t1", "status": "completed"})
+    tool(toolkit, "sitelas_ask_assistant").invoke(
+        {"site_id": "s1", "instruction": "x", "request_id": "abc123"}
+    )
+    assert json.loads(responses.calls[0].request.body)["request_id"] == "abc123"

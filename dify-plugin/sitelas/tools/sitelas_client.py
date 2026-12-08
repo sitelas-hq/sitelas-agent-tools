@@ -37,6 +37,22 @@ class SitelasError(Exception):
         self.message = message
 
 
+def _unknown_start(site_id: str, request_id: str) -> dict:
+    """Neither start attempt got an answer: the request may or may not exist."""
+    return {
+        "status": "unknown",
+        "request_id": request_id,
+        "site_id": site_id,
+        "note": (
+            "Sitelas did not answer, so this request may or may not have started. "
+            "Do not send it as a new request. To find out without paying twice, "
+            "ask the assistant again with the same site_id, instruction and "
+            f"image_urls and request_id '{request_id}': it returns the existing "
+            "request if it started, or starts it once if it did not."
+        ),
+    }
+
+
 class SitelasClient:
     """Calls the Sitelas REST API with one API key."""
 
@@ -130,6 +146,7 @@ class SitelasClient:
         instruction: str,
         image_urls: Optional[list] = None,
         wait_seconds: int = DEFAULT_WAIT_SECONDS,
+        request_id: Optional[str] = None,
     ) -> dict:
         """Ask the Sitelas assistant to change a site, in plain words.
 
@@ -139,8 +156,12 @@ class SitelasClient:
         a request still running then comes back with status ``working`` and
         its ``id`` (read it later with :meth:`get_task`).
 
-        Each call sends its own ``request_id``, so a retry after a dropped
-        connection returns the same request instead of paying for a second.
+        Each call sends a ``request_id`` (``request_id`` if given, else a new
+        one), so a retry after a dropped connection returns the same request
+        instead of paying for a second. If neither start attempt gets an
+        answer, the result has status ``unknown`` and the ``request_id``:
+        calling again with the same site, instruction, images and
+        ``request_id`` returns that request if it started, or starts it once.
         """
         deadline = time.monotonic() + max(0, wait_seconds)
 
@@ -150,7 +171,7 @@ class SitelasClient:
         body: dict = {
             "instruction": instruction,
             "wait": False,
-            "request_id": uuid.uuid4().hex,
+            "request_id": (request_id or "").strip() or uuid.uuid4().hex,
         }
         if image_urls:
             body["image_urls"] = list(image_urls)[:5]
@@ -164,7 +185,12 @@ class SitelasClient:
                 raise
             # Same request_id: if the first attempt reached Sitelas, this
             # returns that request rather than starting (and charging) another.
-            task = self._request("POST", path, timeout=15, json=body)
+            try:
+                task = self._request("POST", path, timeout=15, json=body)
+            except SitelasError as again:
+                if again.status not in _RETRY_STATUSES:
+                    raise
+                return _unknown_start(site_id, body["request_id"])
 
         while task.get("status") == "working" and left() > 0:
             time.sleep(min(_POLL_SECONDS, left()))

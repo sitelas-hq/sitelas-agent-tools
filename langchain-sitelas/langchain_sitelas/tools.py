@@ -105,6 +105,13 @@ class _AskInput(BaseModel):
     image_urls: Optional[List[str]] = Field(
         default=None, description="Up to 5 public https image URLs it may use."
     )
+    request_id: Optional[str] = Field(
+        default=None,
+        description=(
+            "Only to recover a request whose start got no answer: pass the request_id that answer gave, with"
+            " the same site_id, instruction and image_urls. Leave empty otherwise."
+        ),
+    )
 
 
 class SitelasAskAssistant(_SitelasTool):
@@ -116,7 +123,8 @@ class SitelasAskAssistant(_SitelasTool):
         "change waits for the owner's approval (awaiting_approval, "
         "approve_url). Uses the owner's Sitelas AI credits. Can take a few "
         "minutes; if it is still running it returns status 'working' and an id "
-        "for sitelas_get_request."
+        "for sitelas_get_request. If it returns status 'unknown', follow its note (resend with the "
+        "same request_id); never start the same change twice."
     )
     args_schema: Type[BaseModel] = _AskInput
     wait_seconds: int = 600
@@ -126,6 +134,7 @@ class SitelasAskAssistant(_SitelasTool):
         site_id: str,
         instruction: str,
         image_urls: Optional[List[str]] = None,
+        request_id: Optional[str] = None,
     ) -> str:
         return self._safe(
             self._client().ask_assistant,
@@ -133,6 +142,7 @@ class SitelasAskAssistant(_SitelasTool):
             instruction,
             image_urls,
             self.wait_seconds,
+            request_id,
         )
 
 

@@ -13,4 +13,4 @@ class AskAssistantTool(Tool):
             value = tool_parameters.get(key)
             return value.strip() if isinstance(value, str) else value
 
-        yield self.create_json_message(run(self, lambda sitelas: sitelas.ask_assistant(p('site_id'), p('instruction'), [u.strip() for u in (p('image_urls') or '').split(',') if u.strip()] or None, wait_seconds=85)))
+        yield self.create_json_message(run(self, lambda sitelas: sitelas.ask_assistant(p('site_id'), p('instruction'), [u.strip() for u in (p('image_urls') or '').split(',') if u.strip()] or None, wait_seconds=85, request_id=p('request_id') or None)))

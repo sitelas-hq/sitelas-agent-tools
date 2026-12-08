@@ -93,3 +93,22 @@ def test_list_submissions_clamps_limit(spec):
     tool(spec, "sitelas_list_submissions").call(site_id="s1", limit=500, form_type="quote")
     assert "limit=100" in responses.calls[0].request.url
     assert "form_type=quote" in responses.calls[0].request.url
+
+
+@responses.activate
+def test_unanswered_start_returns_unknown_with_the_request_id(spec):
+    url = f"{BASE}/api/v1/sites/s1/assistant"
+    responses.post(url, status=504, json={"error": {"code": "timeout", "message": "x"}})
+    responses.post(url, status=503, json={"error": {"code": "unavailable", "message": "x"}})
+    out = json.loads(tool(spec, "sitelas_ask_assistant").call(site_id="s1", instruction="x").content)
+    ids = {json.loads(c.request.body)["request_id"] for c in responses.calls}
+    assert len(ids) == 1 and out["status"] == "unknown" and out["request_id"] == ids.pop()
+
+
+@responses.activate
+def test_a_given_request_id_is_sent_as_is(spec):
+    responses.post(f"{BASE}/api/v1/sites/s1/assistant", json={"id": "t1", "status": "completed"})
+    tool(spec, "sitelas_ask_assistant").call(site_id="s1", instruction="x", request_id="abc123")
+    assert json.loads(responses.calls[0].request.body)["request_id"] == "abc123"
+    params = tool(spec, "sitelas_ask_assistant").metadata.get_parameters_dict()
+    assert "request_id" in params["properties"] and "request_id" not in params["required"]

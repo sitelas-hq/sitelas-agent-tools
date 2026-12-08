@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Ask the Sitelas assistant to change a site in plain words. The owner approves before anything goes live."
-  llm: "Ask the Sitelas website assistant to change a site: copy, pages, sections, images, theme, SEO, collections. It does the work and replies with what it did and a preview URL. It never publishes: the change waits for the owner's approval (awaiting_approval, approve_url). Uses the owner's Sitelas AI credits. If it is still running after about 100 seconds it returns status 'working' and an id: check it later with get_request."
+  llm: "Ask the Sitelas website assistant to change a site: copy, pages, sections, images, theme, SEO, collections. It does the work and replies with what it did and a preview URL. It never publishes: the change waits for the owner's approval (awaiting_approval, approve_url). Uses the owner's Sitelas AI credits. If it is still running after about 100 seconds it returns status 'working' and an id: check it later with get_request. If it returns status 'unknown', follow its note (resend with the same request_id); never start the same change twice."
 parameters:
   - name: site_id
     type: string
@@ -34,6 +34,15 @@ parameters:
     human_description:
       en_US: "Up to 5 public https image URLs it may use, separated by commas."
     llm_description: "Up to 5 public https image URLs it may use, separated by commas."
+    form: llm
+  - name: request_id
+    type: string
+    required: false
+    label:
+      en_US: Request id
+    human_description:
+      en_US: "Only to recover a request whose start got no answer: the request_id that answer gave. Leave empty otherwise."
+    llm_description: "Only to recover a request whose start got no answer: pass the request_id that answer gave, with the same site_id, instruction and image_urls. Leave empty otherwise."
     form: llm
 extra:
   python:

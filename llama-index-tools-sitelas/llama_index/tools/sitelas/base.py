@@ -78,7 +78,11 @@ class SitelasToolSpec(BaseToolSpec):
         return self._safe(self._client.create_site, template, name, subdomain)
 
     def sitelas_ask_assistant(
-        self, site_id: str, instruction: str, image_urls: Optional[List[str]] = None
+        self,
+        site_id: str,
+        instruction: str,
+        image_urls: Optional[List[str]] = None,
+        request_id: Optional[str] = None,
     ) -> str:
         """Ask the Sitelas website assistant to change a site: copy, pages,
         sections, images, theme, SEO, collections. It does the work and replies
@@ -86,11 +90,16 @@ class SitelasToolSpec(BaseToolSpec):
         for the owner's approval (awaiting_approval, approve_url). Uses the
         owner's Sitelas AI credits. Can take a few minutes; if it is still
         running it returns status 'working' and an id for sitelas_get_request.
+        If it returns status 'unknown', follow its note (resend with the same
+        request_id); never start the same change twice.
 
         Args:
             site_id: The site id from sitelas_list_sites.
             instruction: What to do, in plain words, up to 4000 characters.
             image_urls: Up to 5 public https image URLs it may use.
+            request_id: Only to recover a request whose start got no answer: pass
+                the request_id that answer gave, with the same site_id,
+                instruction and image_urls. Leave empty otherwise.
         """
         return self._safe(
             self._client.ask_assistant,
@@ -98,6 +107,7 @@ class SitelasToolSpec(BaseToolSpec):
             instruction,
             image_urls,
             self._wait_seconds,
+            request_id,
         )
 
     def sitelas_get_request(self, request_id: str) -> str:

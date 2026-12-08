@@ -1,6 +1,6 @@
 [project]
 name = "langchain-sitelas"
-version = "0.1.0"
+version = "0.1.1"
 description = "Sitelas tools for LangChain agents: build, change and run real websites."
 readme = "README.md"
 license = "MIT"
